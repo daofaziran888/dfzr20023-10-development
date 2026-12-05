@@ -20,6 +20,9 @@ class MarineRanchTests(unittest.TestCase):
         cls.tempdir = tempfile.TemporaryDirectory()
         db_path = str(Path(cls.tempdir.name) / "workbench.sqlite3")
         with patch.dict(os.environ, {"WORKBENCH_DB": db_path}):
+            from app.store import store
+            # 同一进程内可能先导入过 store 单例（如其他测试模块），显式切换到本类专属库。
+            store.rebind(db_path)
             from app.main import app
             cls.client = TestClient(app)
 

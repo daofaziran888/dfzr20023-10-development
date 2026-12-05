@@ -15,6 +15,20 @@
       </div>
     </header>
 
+    <RouterLink
+      v-if="meta.key === 'audit_check' || meta.key === 'certificate'"
+      class="cross-link-bar"
+      data-testid="agent-entry-banner"
+      to="/agent_sign"
+    >
+      <span>
+        {{ meta.key === 'audit_check'
+          ? '整改通知已支持代办签收：核验签收代理、产出整改代办回执，跨证照模块校验授权范围与持有人。'
+          : '证照转交可读取整改代办回执办理接管：历史签字与经办人不因转交/换发改变。' }}
+      </span>
+      <span class="cross-link-cta">进入代办签收核验台 →</span>
+    </RouterLink>
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -192,3 +206,24 @@ async function reload() {
 
 onMounted(reload)
 </script>
+
+<style scoped>
+.cross-link-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid #bcd2f5;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #eef4ff, #f7faf4);
+  color: #1a4fa0;
+  font-size: 13px;
+  line-height: 1.7;
+  text-decoration: none;
+}
+.cross-link-bar:hover { border-color: var(--brand); }
+.cross-link-cta { font-weight: 700; white-space: nowrap; color: var(--brand); }
+</style>

@@ -40,5 +40,6 @@ const navItems = [
   { label: "亲本管理", path: "/parent_fish" },
   { label: "成本核算", path: "/cost_calc" },
   { label: "合规检查", path: "/audit_check" },
+  { label: "代办签收核验", path: "/agent_sign" },
 ]
 </script>

@@ -3,6 +3,12 @@ from __future__ import annotations
 
 from typing import Any
 
+from app.agent_scenario import (
+    agent_scenario_rows,
+    audit_check_scenario_rows,
+    certificate_scenario_rows,
+)
+
 SEED_ROWS: dict[str, list[dict[str, Any]]] = {
     "aquafarm": [
         {
@@ -658,5 +664,11 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
             "检查内容": "养殖投入品使用记录", "检查结论": "记录完整、用药规范",
             "整改通知": "无", "整改期限": "—", "责任人": "陈海生"
         },
+        # A19/A20 代办签收演练场景（甲乙丙、北区/南区授权、在途回执、证照转交）
+        *audit_check_scenario_rows(),
     ],
 }
+
+# 追加证照场景数据（北区证已转交丙、南区证仍为甲）与代办签收领域集合。
+SEED_ROWS["certificate"].extend(certificate_scenario_rows())
+SEED_ROWS.update(agent_scenario_rows())
